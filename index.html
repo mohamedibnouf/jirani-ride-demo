@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديمو جيراني رايد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a polished, shipped Saudi mobility product; safe, calm, trustworthy for parents
+   IDEA: the school run itself — asphalt road, school-bus yellow, lane markings, Saudi plates
+   PICTURE: the working app in a phone, sitting on a road band; vans drawn in their real colours
+   COLOUR and TYPE: bus yellow #FFC20E dominant, asphalt #1B1E23, safety green, live-route blue; Readex Pro
+   LAYOUT: road band with title, phone centred, scenario rails either side; stacks under 960px */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ea,#0f1114);--ink:light-dark(#1b1e23,#eceae4);--mut:light-dark(#6b6f78,#9a9ea6);--yel:#ffc20e;--yel2:#ffd65a;--asp:#1b1e23;--ok:#0e9f6e;--live:#2b7de9;--bad:#e5483d;--card:light-dark(#fff,#1a1d22);--soft:light-dark(#f6f5f1,#22262c);--line:light-dark(#e7e4dc,#2c3037)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--live);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.road{background:var(--asp);color:#fff;padding:34px max(5vw,16px) 150px;position:relative;overflow:hidden}
+.road::after{content:"";position:absolute;inset-inline:0;bottom:62px;height:6px;background:repeating-linear-gradient(90deg,var(--yel) 0 48px,transparent 48px 84px);opacity:.9}
+.road::before{content:"";position:absolute;inset-inline:0;bottom:18px;height:3px;background:#3a3f47}
+.brand{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto}
+.brand h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:700}
+.brand p{margin:6px 0 0;color:#b6bac2;max-width:60ch;font-size:16px}
+.logo{width:56px;height:56px;flex:none}
+.wrap{max-width:1240px;margin:-120px auto 48px;padding:0 max(4vw,12px);display:grid;grid-template-columns:minmax(0,1fr) 392px minmax(0,1fr);gap:32px;align-items:start;position:relative}
+.rail{padding-top:150px}.rail h2{font-size:17px;margin:0 0 12px}
+.sc{display:flex;flex-direction:column;gap:8px}
+.sc button{display:flex;gap:12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px}
+.sc button i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.sc button b{display:block;font-size:15px;font-weight:600}.sc button span{font-size:13px;color:var(--mut)}
+.sc button.on{border-color:var(--yel);box-shadow:0 0 0 3px color-mix(in srgb,var(--yel) 35%,transparent)}.sc button.on i{background:var(--yel);color:var(--asp)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.feat li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mut)}
+.feat svg{width:24px;height:24px;flex:none;color:var(--ok);margin-top:2px}.feat b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr);margin-top:-110px}.rail{padding-top:0}.phone{margin-inline:auto}.r1{order:2}.r2{order:3}}
+</style>
+<header class="road">
+<div class="brand">
+<svg class="logo" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#ffc20e"/><path d="M12 40c8 0 10-12 16-12s8-12 16-12" stroke="#1b1e23" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 40c8 0 10-12 16-12s8-12 16-12" stroke="#ffc20e" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/><circle cx="44" cy="16" r="5" fill="#1b1e23"/><circle cx="12" cy="40" r="5" fill="#fff" stroke="#1b1e23" stroke-width="3"/></svg>
+<div><h1>جيراني رايد</h1><p>ديمو تفاعلي لمنصة النقل المدرسي الموثوق في الرياض. اضغط داخل الجوال أو اختر سيناريو من الجانب.</p></div>
+</div>
+</header>
+
+<style>
+.phone{width:392px;max-width:100%;height:820px;background:#0b0c0e;border-radius:54px;padding:11px;box-shadow:0 40px 70px -25px rgba(0,0,0,.55),inset 0 0 0 2px #2a2d33}
+.scr{position:relative;height:100%;border-radius:44px;overflow:hidden;background:light-dark(#f6f5f1,#121417);display:flex;flex-direction:column;--card:light-dark(#fff,#1c1f24)}
+.island{position:absolute;top:10px;left:50%;translate:-50% 0;width:112px;height:32px;background:#000;border-radius:20px;z-index:9}
+.sb{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0;font-size:14px;font-weight:600;direction:ltr;z-index:8;color:var(--sbc,var(--ink))}
+.sb svg{height:12px}
+.view{flex:1;overflow-y:auto;scrollbar-width:none}.view::-webkit-scrollbar{display:none}
+.pad{padding:0 16px 18px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 6px 20px}
+.nav button{background:none;border:0;color:var(--mut);font-size:11.5px;padding:6px 0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button.on{color:var(--ink);font-weight:600}.nav button.on svg{color:var(--asp);background:var(--yel);border-radius:10px}
+.nav svg{width:40px;height:28px;padding:3px 9px}
+.ah{background:var(--yel);color:var(--asp);padding:58px 16px 20px;border-radius:0 0 28px 28px;margin-bottom:14px;position:relative;overflow:hidden}
+.ah.dk{background:var(--asp);color:#fff}
+.ah h3{margin:0;font-size:24px;line-height:1.2;font-weight:700}.ah .sub{font-size:14px;opacity:.75}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+.av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:700;color:var(--asp);flex:none;font-size:18px}
+.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--soft);font-weight:500;white-space:nowrap}
+.pill.y{background:#fff1c2;color:#6b4e00}.pill.g{background:light-dark(#e0f4ec,#123426);color:var(--ok)}.pill.b{background:light-dark(#e6effc,#162943);color:var(--live)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:14px;font-weight:600;background:var(--asp);color:#fff;min-height:52px;margin-top:8px;font-size:16px}
+.btn.y{background:var(--yel);color:var(--asp)}.btn.s{background:var(--soft);color:var(--ink)}.btn.r{background:var(--bad);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:10px;padding:9px 4px;font-size:13.5px;min-height:40px;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lbl{font-size:13px;font-weight:600;color:var(--mut);margin:14px 2px 8px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.qa button{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 2px 10px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:76px}
+.qa svg{width:26px;height:26px}.qa .red{color:var(--bad)}
+.plate{display:inline-grid;grid-template-columns:auto auto 14px;align-items:stretch;border:2px solid #1b1e23;border-radius:6px;background:#fff;color:#1b1e23;font-weight:700;font-size:12px;line-height:1.15;overflow:hidden;direction:rtl}
+.plate span{padding:2px 6px;display:grid;text-align:center}.plate span+span{border-inline-start:1.5px solid #1b1e23}
+.plate em{font-style:normal;background:#1f6fd1;color:#fff;font-size:7px;display:grid;place-items:center;writing-mode:vertical-rl;letter-spacing:.5px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spec div{background:var(--soft);border-radius:14px;padding:10px 12px}.spec small{display:block;color:var(--mut);font-size:12px}.spec b{font-size:14.5px;font-weight:600}
+.idc{background:linear-gradient(135deg,#1b1e23,#2d3138);color:#fff;border-radius:20px;padding:16px;position:relative;overflow:hidden;margin-bottom:12px}
+.idc::after{content:"";position:absolute;inset-inline-start:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--yel);opacity:.13}
+.idc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;font-size:14px}.idc dt{color:#9da2ab}.idc dd{margin:0;font-weight:600}
+.big{font-size:40px;font-weight:700;line-height:1}
+.toast{position:absolute;top:8px;inset-inline:10px;background:light-dark(rgba(255,255,255,.96),rgba(40,43,49,.97));color:var(--ink);border-radius:22px;padding:12px 14px;font-size:13.5px;transform:translateY(-150%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);z-index:10;box-shadow:0 12px 34px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}
+.toast.show{transform:none}.toast svg{width:34px;height:34px;flex:none}.toast b{display:block;font-size:14px}
+.sheet{position:absolute;inset:0;background:rgba(10,10,12,.5);display:none;align-items:flex-end;z-index:7}.sheet.show{display:flex}
+.sheet>div{background:var(--card);width:100%;border-radius:28px 28px 0 0;padding:10px 18px 30px}.sheet>div::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.map{height:340px;position:relative;background:light-dark(#eceae3,#1a1d21)}.map svg{width:100%;height:100%;display:block}
+.trk{position:relative}
+.tsheet{position:relative;margin-top:-30px;background:var(--card);border-radius:28px 28px 0 0;padding:10px 16px 14px;box-shadow:0 -10px 30px rgba(0,0,0,.12);}
+.tsheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;padding:6px 0;font-size:14px;color:var(--mut);position:relative}
+.tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:6px;top:22px;bottom:-8px;width:2px;background:var(--line)}
+.tl i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--card);margin-top:4px;flex:none;z-index:1}
+.tl li.d{color:var(--ink)}.tl li.d i{background:var(--ok);border-color:var(--ok)}.tl li.d::after{background:var(--ok)}
+.tl li.n{color:var(--ink);font-weight:600}.tl li.n i{border-color:var(--live);background:var(--live);animation:p 1.3s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--live) 22%,transparent)}}
+input[type=range]{width:100%;accent-color:var(--asp);height:32px}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pay button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;font-weight:700;min-height:52px;font-size:14px}.pay button.on{border-color:var(--asp);box-shadow:inset 0 0 0 1px var(--asp)}
+.rc{border-top:1.5px dashed var(--line);margin-top:10px;padding-top:10px}.rc .row{font-size:14px;padding:3px 0}
+.split{display:flex;height:12px;border-radius:9px;overflow:hidden;gap:2px;margin:10px 0}.split i{display:block}
+.back{border:0;background:rgba(255,255,255,.18);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;margin-bottom:8px}
+@media(max-width:420px){.phone{height:760px;padding:8px;border-radius:46px}.scr{border-radius:38px}}
+</style>
+<main class="wrap">
+<div class="rail r1">
+<h2>جرّب السيناريوهات</h2>
+<div class="sc" id="sc"></div>
+<p class="note">الأسماء واللوحات والأسعار التفصيلية بيانات تجريبية لغرض العرض.</p>
+</div>
+
+<div class="phone" aria-label="معاينة التطبيق">
+<div class="scr" id="scr">
+<div class="island"></div>
+<div class="sb" id="sb"><span>6:41</span><svg viewBox="0 0 64 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.5a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM32.8 6.6a5 5 0 0 1 6.4 0L36 10z"/><rect x="46" y="1" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="48" y="3" width="10" height="6" rx="1.5"/></svg></div>
+<div class="toast" id="toast"></div>
+<div class="view" id="view"></div>
+<nav class="nav" id="nav"></nav>
+<div class="sheet" id="sheet"><div id="sheetIn"></div></div>
+</div>
+</div>
+
+<div class="rail r2">
+<h2>ميزات من مقترح المشروع</h2>
+<ul class="feat">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>بطاقة هوية السائق</b>الجنس والعمر والجنسية والتقييمات، مع التحقق عبر أبشر/نفاذ.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><div><b>فصل الجنسين</b>رحلات للطلاب فقط أو للطالبات فقط، ويُختار سائق أو سائقة.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg><div><b>تسعير مرن</b>شهري بحسب المسافة، ونصف شهري بـ55% منه، ومسار مشترك تُقسم تكلفته.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>تتبع لحظي</b>تنبيه قبل الوصول بـ5 دقائق، ثم إشعار عند الركوب وعند الوصول الآمن.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.5"/><path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>اعتذار بضغطة وزر SOS</b>زر SOS يتصل مباشرة بغرفة العمليات.</div></li>
+</ul>
+</div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const I={home:'<path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',bus:'<rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.3" r=".6" fill="currentColor"/><circle cx="16" cy="14.3" r=".6" fill="currentColor"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',card:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>',x:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 9.5h16M8 3v4M16 3v4M10 13l4 4M14 13l-4 4"/>',sos:'<path d="M12 8v5M12 16.5v.5"/><path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',chat:'<path d="M5 18l-1.5 3 4-1.5A8.5 8.5 0 1 0 4 12c0 2.2.8 4.2 2 5.7"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',back:'<path d="M9 5l7 7-7 7"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor" stroke="none"/>'};
+const ic=(k,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${s}>${I[k]}</svg>`;
+const van=(col,w=150)=>`<svg viewBox="0 0 150 64" width="${w}" aria-hidden="true"><ellipse cx="75" cy="58" rx="66" ry="4" fill="rgba(0,0,0,.14)"/><path d="M10 46V22c0-6 4-10 10-10h78c6 0 10 2 14 6l16 16c4 2 8 5 8 10v2c0 3-2 5-5 5H15c-3 0-5-2-5-5z" fill="${col}" stroke="rgba(0,0,0,.25)"/><path d="M22 17h22v14H22zM50 17h22v14H50zM78 17h20v14H78zM104 18l15 13h-15z" fill="#2c3440" opacity=".88"/><path d="M10 38h126" stroke="rgba(0,0,0,.12)" stroke-width="3"/><rect x="122" y="40" width="10" height="4" rx="2" fill="#ffd65a"/><circle cx="38" cy="50" r="9" fill="#1b1e23"/><circle cx="38" cy="50" r="4" fill="#9aa0a8"/><circle cx="112" cy="50" r="9" fill="#1b1e23"/><circle cx="112" cy="50" r="4" fill="#9aa0a8"/></svg>`;
+const plate=(l,n)=>`<span class="plate"><span>${n}<br>${n.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}</span><span>${l}<br>${l.split(' ').map(x=>({'أ':'A','ب':'B','ح':'J','د':'D','ر':'R','س':'S','ص':'X','ط':'T','ع':'E','ق':'G','ك':'K','ل':'L','م':'Z','ن':'N','هـ':'H','و':'U','ى':'V'})[x]||'').join(' ')}</span><em>KSA</em></span>`;
+const D=[
+{id:1,n:'أبو فهد العتيبي',g:'m',age:44,nat:'سعودي',r:4.9,rv:86,car:'تويوتا هايس 2023',col:'أبيض',hex:'#f4f4f2',seats:9,trip:'boys',area:'إشبيلية',yrs:7,pl:['ر س ب','٤٥٢٨'],c:'#ffd65a'},
+{id:2,n:'أم سارة القحطاني',g:'f',age:38,nat:'سعودية',r:4.95,rv:64,car:'هيونداي ستاريا 2024',col:'فضي',hex:'#c9ced5',seats:7,trip:'girls',area:'إشبيلية',yrs:5,pl:['ح ل ع','٧١٣٠'],c:'#f6c3d4'},
+{id:3,n:'سالم الدوسري',g:'m',age:36,nat:'سعودي',r:4.7,rv:41,car:'كيا كرنفال 2022',col:'كحلي',hex:'#2b3a55',seats:7,trip:'boys',area:'الروضة',yrs:4,pl:['ط ق د','٢٢٩٤'],c:'#bfe0f7'},
+{id:4,n:'نورة الشهري',g:'f',age:41,nat:'سعودية',r:4.8,rv:52,car:'جي إم سي سافانا 2023',col:'أبيض لؤلؤي',hex:'#fbfaf5',seats:8,trip:'girls',area:'الحمراء',yrs:6,pl:['ب ن ص','٥٠٦١'],c:'#d9ccff'}];
+const S={tab:'home',fd:'all',ft:'girls',drv:2,sub:null,km:6,plan:'m',pay:'mada',grp:1,trk:-1,f:0,timer:null,excused:false};
+const kid={n:'ريم',grade:'الصف الثالث الابتدائي',school:'مدارس رواد الخليج — فرع الشرق'};
+const steps=[['انطلق السائق من الموقف','6:35 ص'],['على بعد 5 دقائق من البيت','6:48 ص'],['ريم ركبت السيارة','6:53 ص'],['في الطريق إلى المدرسة','7:02 ص'],['وصلت ريم بأمان إلى البوابة','7:14 ص']];
+const fs=[0,.22,.36,.66,1];
+const price=()=>Math.round(Math.min(500,Math.max(400,400+(S.km-3)*12.5))/5)*5;
+const grp=[['عميل دوام 5 أيام',600,'#1b1e23'],['أم + طفل، 4 أيام',500,'#ffc20e'],['عميل فردي، 4 أيام',400,'#c9c4b6']];
+const total=()=>S.plan==='g'?grp[S.grp][1]:S.plan==='h'?Math.round(price()*.55):price();
+const per=()=>S.plan==='h'?'أسبوعين':'شهر';
+const dv=id=>D.find(x=>x.id===id);
+const rt=r=>`<span class="pill y">${ic('star','width="13" height="13"')}${r}</span>`;
+function toast(t,s,k='bus'){const e=$('toast');e.innerHTML=`<svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#ffc20e"/><g transform="translate(5 5)" stroke="#1b1e23">${ic(k).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg><div class="sp"><b>${t}</b>${s}</div><span class="mut">الآن</span>`;
+e.querySelector('g').setAttribute('fill','none');e.querySelector('g').setAttribute('stroke-width','1.9');e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3400)}
+const sheet=h=>{$('sheetIn').innerHTML=h;$('sheet').classList.toggle('show',!!h)};
+
+const V={
+home(){const d=S.sub&&dv(S.sub);return `
+<div class="ah"><svg viewBox="0 0 200 120" width="190" style="position:absolute;left:-30px;bottom:-14px" aria-hidden="true"><rect x="70" y="30" width="110" height="80" rx="4" fill="#1b1e23" opacity=".9"/><path d="M60 34l65-26 65 26z" fill="#1b1e23"/><rect x="112" y="70" width="26" height="40" rx="13" fill="#ffc20e"/><g fill="#ffd65a"><rect x="84" y="46" width="16" height="14" rx="2"/><rect x="150" y="46" width="16" height="14" rx="2"/></g><circle cx="125" cy="22" r="6" fill="#ffc20e"/></svg>
+<div class="sub">صباح الخير</div><h3>أم ريم</h3>
+<div class="row" style="margin-top:14px;background:rgba(255,255,255,.55);border-radius:18px;padding:10px;max-width:58%;position:relative"><div class="av" style="background:#fff">ر</div><div class="sp"><b style="font-size:15px">${kid.n}</b><div style="font-size:12px;opacity:.75">${kid.grade}</div></div></div></div>
+<div class="pad">
+${d?`<div class="c"><div class="row"><div class="sp"><div class="mut">رحلة الغد · ذهاب</div><b style="font-size:22px">6:50 ص</b></div>${S.excused?'<span class="pill y">غائبة غداً</span>':'<span class="pill g">مؤكدة</span>'}</div>
+<div style="display:flex;justify-content:center;margin:6px 0 2px">${van(d.hex,170)}</div>
+<div class="row"><div class="av" style="background:${d.c}">${d.n[0]}</div><div class="sp"><b style="font-size:15px">${d.n}</b><div class="mut">${d.car} · ${d.col}</div></div>${plate(...d.pl)}</div>
+<button class="btn y" data-go="track">${ic('pin','width="20"')}تتبّع رحلة اليوم</button></div>
+<div class="qa"><button data-go="track">${ic('pin')}التتبع</button><button data-act="excuse">${ic('x')}اعتذار</button><button data-go="plan">${ic('card')}الاشتراك</button><button data-act="sos" class="red">${ic('sos')}SOS</button></div>
+<div class="c row"><div class="sp"><div class="mut">الاشتراك الحالي</div><b>${total()} ر.س / ${per()}</b></div><span class="pill g">مدفوع</span></div>`:
+`<div class="c" style="text-align:center"><div style="display:flex;justify-content:center">${van('#ffc20e',190)}</div><b style="font-size:18px">ابدأ أول اشتراك لـ${kid.n}</b><p class="mut" style="margin:4px 0 0">سائقون موثّقون في حيّك، يأخذون ${kid.n} من باب البيت إلى بوابة المدرسة.</p><button class="btn" data-go="drivers">ابحث عن سائق قريب</button></div>`}
+<div class="lbl">المدرسة</div>
+<div class="c row"><div class="av" style="background:var(--soft)">${ic('home','width="22"')}</div><div class="sp"><b style="font-size:14.5px">${kid.school}</b><div class="mut">حي إشبيلية · 6 كم من البيت</div></div></div>
+<div class="c row" style="background:light-dark(#e0f4ec,#12261d);border-color:transparent"><span style="color:var(--ok)">${ic('shield','width="28"')}</span><div class="sp" style="font-size:13.5px"><b>كل السائقين موثّقون</b><div class="mut">سجل جنائي نظيف، وسائق احتياطي جاهز عند أي طارئ</div></div></div>
+</div>`},
+
+drivers(){const L=D.filter(d=>(S.fd==='all'||d.g===S.fd)&&(S.ft==='all'||d.trip===S.ft));return `
+<div class="ah dk"><div class="sub">قريب من حي إشبيلية</div><h3>اختر سائق ${kid.n}</h3></div>
+<div class="pad">
+<div class="seg" data-f="ft">${[['girls','طالبات فقط'],['boys','طلاب فقط'],['all','الكل']].map(([k,t])=>`<button data-v="${k}" class="${S.ft===k?'on':''}">${t}</button>`).join('')}</div>
+<div class="seg" data-f="fd">${[['all','الكل'],['f','سائقة'],['m','سائق']].map(([k,t])=>`<button data-v="${k}" class="${S.fd===k?'on':''}">${t}</button>`).join('')}</div>
+${L.length?L.map(d=>`<div class="c" data-drv="${d.id}" role="button" tabindex="0" style="cursor:pointer;padding:0;overflow:hidden">
+<div style="background:var(--soft);display:flex;justify-content:space-between;align-items:flex-end;padding:10px 14px 4px">${van(d.hex,130)}<div style="text-align:end;padding-bottom:8px">${plate(...d.pl)}<div class="mut" style="margin-top:4px">${d.seats} ركاب</div></div></div>
+<div style="padding:12px 14px"><div class="row"><div class="av" style="background:${d.c}">${d.n[0]}</div><div class="sp"><b style="font-size:15px">${d.n}</b><div class="mut">${d.car}</div></div>${rt(d.r)}</div>
+<div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><span class="pill ${d.trip==='girls'?'y':'b'}">${d.trip==='girls'?'طالبات فقط':'طلاب فقط'}</span><span class="pill g">${ic('shield','width="13"')}موثّق</span><span class="pill">${d.area}</span></div></div></div>`).join(''):'<div class="c mut">لا يوجد سائق يطابق هذا الفلتر حالياً.</div>'}
+</div>`},
+
+driver(){const d=dv(S.drv);const ok=d.trip==='girls';return `
+<div class="ah" style="padding-bottom:0;background:linear-gradient(180deg,var(--yel) 70%,transparent 70%)"><button class="back" data-go="drivers" aria-label="رجوع">${ic('back','width="22"')}</button>
+<div style="display:flex;justify-content:center">${van(d.hex,300)}</div></div>
+<div class="pad">
+<div class="idc"><div class="row"><div class="av" style="background:${d.c};width:58px;height:58px;font-size:24px">${d.n[0]}</div><div class="sp"><b style="font-size:18px">${d.n}</b><div style="color:#c4c8cf;font-size:13px">${d.yrs} سنوات خبرة · ${d.rv} تقييم</div></div>${rt(d.r)}</div>
+<dl><dt>الجنس</dt><dd>${d.g==='m'?'ذكر':'أنثى'}</dd><dt>العمر</dt><dd>${d.age} سنة</dd><dt>الجنسية</dt><dd>${d.nat}</dd><dt>نوع الرحلة</dt><dd>${ok?'طالبات فقط':'طلاب فقط'}</dd></dl>
+<div class="row" style="margin-top:12px;gap:6px;flex-wrap:wrap;position:relative"><span class="pill g">${ic('shield','width="13"')}سجل جنائي نظيف</span><span class="pill g">موثّق عبر نفاذ</span></div></div>
+<div class="lbl">مواصفات المركبة</div>
+<div class="spec"><div><small>السيارة</small><b>${d.car}</b></div><div><small>اللون</small><b>${d.col}</b></div><div><small>السعة</small><b>${d.seats} ركاب</b></div><div><small>اللوحة</small><b>${plate(...d.pl)}</b></div><div><small>كاميرا داخلية</small><b>مفعّلة</b></div><div><small>منطقة الخدمة</small><b>${d.area}</b></div></div>
+<div class="lbl">آراء أولياء الأمور</div>
+<div class="c"><div class="row">${rt(5)}<span class="sp mut">ولي أمر · إشبيلية</span></div><p style="margin:8px 0 0;font-size:14px">ملتزم بالمواعيد ويرسل لنا تنبيهاً قبل أن يصل، وبنتي ترتاح معه.</p></div>
+${ok?`<button class="btn y" data-go="plan">اختيار الباقة والاشتراك</button>`:`<div class="c" style="background:#fff1c2;color:#6b4e00;border:0;font-size:14px">هذه الرحلة للطلاب فقط ولا تناسب ${kid.n}. اختر رحلة «طالبات فقط».</div>`}
+</div>`},
+
+plan(){const d=dv(S.drv);return `
+<div class="ah dk"><div class="sub">مع ${d.n}</div><h3>الباقة والتكلفة</h3></div>
+<div class="pad">
+<div class="seg" data-f="plan">${[['m','شهري'],['h','نصف شهري'],['g','مسار مشترك']].map(([k,t])=>`<button data-v="${k}" class="${S.plan===k?'on':''}">${t}</button>`).join('')}</div>
+${S.plan!=='g'?`<div class="c"><div class="row"><span class="sp mut">المسافة بين البيت والمدرسة</span><b id="kmv">${S.km} كم</b></div>
+<svg viewBox="0 0 300 40" width="100%" height="40" aria-hidden="true"><path d="M14 28H286" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><path id="kml" d="M14 28H${14+272*(S.km-2)/10}" stroke="#ffc20e" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="28" r="7" fill="#fff" stroke="#1b1e23" stroke-width="3"/><text x="14" y="12" font-size="11" text-anchor="middle" fill="currentColor">البيت</text><text x="286" y="12" font-size="11" text-anchor="middle" fill="currentColor">المدرسة</text></svg>
+<input type="range" id="km" min="2" max="12" value="${S.km}" aria-label="المسافة بالكيلومتر">
+<div class="mut">الاشتراك الشهري يتراوح بين 400 و500 ريال للذهاب والعودة، ويُحسب حسب المسافة.${S.plan==='h'?' أما النصف الشهري (أسبوعان) فيساوي 55% من الشهري.':''}</div></div>`:
+`<div class="c"><div class="row"><b class="sp">مسار واحد في الحي</b><b>1500 ر.س/شهر</b></div><div class="split">${grp.map(g=>`<i style="width:${g[1]/15}%;background:${g[2]}"></i>`).join('')}</div>
+<div class="mut" style="margin-bottom:8px">تتوزع التكلفة بعدالة حسب عدد أيام الدوام وعدد الأفراد. اختر حصتك:</div>
+${grp.map(([t,v,c],i)=>`<button data-grp="${i}" class="row" style="width:100%;text-align:start;border:1.5px solid ${S.grp===i?'var(--asp)':'var(--line)'};background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:48px"><i style="width:12px;height:12px;border-radius:4px;background:${c};flex:none;border:1px solid var(--line)"></i><span class="sp">${t}</span><b>${v} ر.س</b></button>`).join('')}</div>`}
+<div class="c"><div class="mut">المبلغ المستحق</div><div class="row" style="align-items:baseline;gap:6px"><span class="big" id="tot">${total()}</span><span class="sp">ر.س / ${per()}</span></div>
+<div class="rc"><div class="row"><span class="sp mut">ذهاب وعودة، 5 أيام</span><span>مشمول</span></div><div class="row"><span class="sp mut">سائق احتياطي عند الطوارئ</span><span>مشمول</span></div><div class="row"><span class="sp mut">صرف المبلغ للسائق</span><span>على دفعتين</span></div></div></div>
+<div class="lbl">طريقة الدفع</div>
+<div class="pay">${[['mada','<span style="color:#1d8a3b">mada</span> مدى'],['tabby','<span style="background:#3bffc1;color:#111;padding:2px 8px;border-radius:6px">tabby</span>'],['apple','<span style="direction:ltr"> Pay</span>']].map(([k,t])=>`<button data-pay="${k}" class="${S.pay===k?'on':''}">${t}</button>`).join('')}</div>
+${S.pay==='tabby'?`<p class="mut" id="tb">قسّمها على 4 دفعات بدون فوائد: ${Math.round(total()/4)} ر.س للدفعة.</p>`:''}
+<button class="btn y" data-act="subscribe">تأكيد الاشتراك · <span id="tot2">${total()}</span> ر.س</button>
+</div>`},
+
+track(){if(!S.sub)return `<div class="ah dk"><h3>التتبع اللحظي</h3></div><div class="pad"><div class="c" style="text-align:center">${van('#c9ced5',170)}<b style="display:block">لا توجد رحلة نشطة</b><p class="mut">بعد الاشتراك مع سائق تقدر تتابع رحلة ${kid.n} هنا.</p><button class="btn" data-go="drivers">ابحث عن سائق</button></div></div>`;
+const d=dv(S.sub),k=S.trk,st=k<0?'لم تبدأ بعد':k>=4?'وصلت':'في الطريق';const eta=k<0?'6:50':k>=4?'7:14':['6:50','6:53','7:14','7:14'][k];return `
+<div class="trk"><div class="map"><svg viewBox="0 0 370 340" preserveAspectRatio="xMidYMid slice">
+<rect width="370" height="340" fill="light-dark(#eceae3,#1a1d21)"/>
+<g fill="light-dark(#e1ddd2,#22262b)">${[[-20,-20,128,98],[132,-20,116,98],[272,-20,120,98],[-20,102,128,106],[132,102,116,106],[272,102,120,106],[-20,232,128,130],[132,232,116,130],[272,232,120,130]].map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="10"/>`).join('')}</g>
+<rect x="142" y="112" width="96" height="86" rx="10" fill="light-dark(#cfe6c8,#1e3324)"/><g fill="light-dark(#b3d6a8,#2a4a30)"><circle cx="170" cy="140" r="9"/><circle cx="205" cy="165" r="12"/><circle cx="178" cy="180" r="7"/></g>
+<g stroke="light-dark(#fff,#30353c)" fill="none"><path d="M-10 90H380M-10 220H380M120-10V350M260-10V350" stroke-width="22"/></g>
+<g font-size="10" fill="light-dark(#8a8578,#7d828a)" font-family="Readex Pro"><text x="300" y="86" text-anchor="middle">طريق الإمام عبدالله</text><text x="190" y="236" text-anchor="middle">شارع العلاء</text><text x="190" y="158" text-anchor="middle" fill="light-dark(#5f8a55,#6f9a66)">حديقة الحي</text></g>
+<path id="route" d="M48 220H120V90H260V220H312" stroke="#2b7de9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(48 220)"><circle r="16" fill="#fff" stroke="#1b1e23" stroke-width="3"/><path d="M-7 1L0-6l7 7v6h-14z" fill="#1b1e23"/></g>
+<g transform="translate(316 220)"><rect x="-28" y="-24" width="56" height="48" rx="12" fill="#1b1e23"/><path d="M-12 4V-5L0-13 12-5V4z" fill="#ffc20e"/><rect x="-3" y="-3" width="6" height="7" fill="#1b1e23"/><text y="17" text-anchor="middle" font-size="9" fill="#fff" font-family="Readex Pro">المدرسة</text></g>
+<g id="carm"><circle r="22" fill="#ffc20e" opacity=".3"/><circle r="15" fill="#ffc20e" stroke="#fff" stroke-width="3"/><g transform="translate(-8 -8) scale(.68)" stroke="#1b1e23" fill="none" stroke-width="2.4">${I.bus}</g></g>
+</svg></div>
+<div class="tsheet"><div class="row"><div class="sp"><div class="mut">الوصول المتوقع للمدرسة</div><b style="font-size:24px">7:14 ص</b></div><span class="pill ${k>=4?'g':k<0?'':'b'}">${st}</span></div>
+<div class="row" style="margin:12px 0;padding:10px;background:var(--soft);border-radius:16px"><div class="av" style="background:${d.c}">${d.n[0]}</div><div class="sp"><b style="font-size:14.5px">${d.n}</b><div class="mut">${d.car} · ${d.col}</div></div>${plate(...d.pl)}</div>
+<ul class="tl">${steps.map((s,i)=>`<li class="${i<k||(k===4&&i===4)?'d':i===k?'n':''}"><i></i><span class="sp">${i===2?s[0]:s[0]}</span><span class="mut">${s[1]}</span></li>`).join('')}</ul>
+${k<0||k>=4?`<button class="btn y" data-act="start">${k<0?'ابدأ محاكاة رحلة الصباح':'إعادة المحاكاة'}</button>`:''}
+<div class="row" style="gap:8px"><button class="btn s" data-act="chat">${ic('chat','width="20"')}مراسلة</button><button class="btn r" data-act="sos">${ic('sos','width="20"')}SOS</button></div></div></div>`}
+};
+
+const tabs=[['home','الرئيسية','home'],['drivers','السائقون','bus'],['track','التتبع','pin'],['plan','الاشتراك','card']];
+function render(){
+$('view').innerHTML=V[S.tab]();$('view').scrollTop=0;
+const nt=S.tab==='driver'?'drivers':S.tab;
+$('nav').innerHTML=tabs.map(([k,t,i])=>`<button data-go="${k}" class="${nt===k?'on':''}">${ic(i)}${t}</button>`).join('');
+$('sb').style.setProperty('--sbc',['drivers','plan'].includes(S.tab)||(S.tab==='track'&&!S.sub)?'#fff':S.tab==='track'?'var(--ink)':'#1b1e23');
+if(S.tab==='track'&&S.sub)carAt(S.f);
+document.querySelectorAll('#sc button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.tab||(b.dataset.s==='driver'&&S.tab==='driver')));
+}
+function carAt(f){const p=$('route'),c=$('carm');if(!p||!c)return;const L=p.getTotalLength(),pt=p.getPointAtLength(L*f);c.setAttribute('transform',`translate(${pt.x} ${pt.y})`)}
+function glide(to){const from=S.f,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1900;
+const step=t=>{const q=Math.min(1,(t-t0)/dur),e=q<.5?2*q*q:1-((-2*q+2)**2)/2;S.f=from+(to-from)*e;if(S.tab==='track')carAt(S.f);if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function go(t){S.tab=t;render()}
+const msgs=[['انطلق السائق','أم سارة في طريقها إلى بيتكم','bus'],['السائق على بعد 5 دقائق','جهّزوا ريم عند الباب','pin'],['ريم ركبت السيارة','الساعة 6:53 ص · الكاميرا الداخلية مفعّلة','shield'],['في الطريق إلى المدرسة','الوصول المتوقع 7:14 ص','bus'],['وصلت ريم بأمان','ريم الآن عند بوابة المدرسة','shield']];
+function runTrip(){clearInterval(S.timer);S.trk=0;S.f=0;render();toast(...msgs[0]);
+S.timer=setInterval(()=>{S.trk++;toast(...msgs[S.trk]);if(S.tab==='track')render();glide(fs[S.trk]);if(S.trk>=4)clearInterval(S.timer)},3000)}
+
+document.addEventListener('click',e=>{
+if(e.target.id==='sheet'){sheet('');return}
+const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+const f=e.target.closest('[data-f] button');if(f){S[f.parentElement.dataset.f]=f.dataset.v;render();return}
+const dr=e.target.closest('[data-drv]');if(dr){S.drv=+dr.dataset.drv;go('driver');return}
+const gp=e.target.closest('[data-grp]');if(gp){S.grp=+gp.dataset.grp;render();return}
+const py=e.target.closest('[data-pay]');if(py){S.pay=py.dataset.pay;render();return}
+const sc=e.target.closest('#sc button');if(sc){scen[sc.dataset.s]();return}
+const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+if(act==='subscribe'){S.sub=S.drv;S.excused=false;S.trk=-1;S.f=0;go('home');toast('تم الاشتراك بنجاح',`${total()} ر.س عبر ${({mada:'مدى',tabby:'تابي',apple:'Apple Pay'})[S.pay]}`,'card')}
+if(act==='start')runTrip();
+if(act==='excuse'){if(!S.sub){toast('لا يوجد اشتراك','اشترك مع سائق أولاً','x');return}sheet(`<b style="font-size:19px">اعتذار عن رحلة الغد؟</b><p class="mut">سيصل إشعار للسائق فوراً، ولن يمر على بيتكم صباح الغد. تقدر تلغي الاعتذار قبل الساعة 6:00 ص.</p><button class="btn" data-act="excuseOk">نعم، ريم غائبة غداً</button><button class="btn s" data-act="close">تراجع</button>`)}
+if(act==='excuseOk'){S.excused=true;sheet('');render();toast('تم إبلاغ السائق','السائق يعرف أن ريم غائبة غداً','x')}
+if(act==='close')sheet('');
+if(act==='chat')toast('أم سارة القحطاني','«صباح الخير، أنا قريبة من البيت»','chat');
+if(act==='sos')sheet(`<div style="color:var(--bad)">${ic('sos','width="40"')}</div><b style="font-size:19px">طلب طوارئ</b><p class="mut">سنتصل بغرفة العمليات فوراً ونرسل لهم موقع السيارة الحالي وبث الكاميرا الداخلية.</p><button class="btn r" data-act="sosOk">اتصل بغرفة العمليات</button><button class="btn s" data-act="close">إلغاء</button>`);
+if(act==='sosOk'){sheet('');toast('غرفة العمليات استلمت البلاغ','سيتواصل معك موظف خلال دقيقة (محاكاة)','sos')}
+});
+document.addEventListener('input',e=>{if(e.target.id!=='km')return;S.km=+e.target.value;$('kmv').textContent=S.km+' كم';$('tot').textContent=total();$('tot2').textContent=total();$('kml').setAttribute('d',`M14 28H${14+272*(S.km-2)/10}`);const tb=$('tb');if(tb)tb.textContent=`قسّمها على 4 دفعات بدون فوائد: ${Math.round(total()/4)} ر.س للدفعة.`});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.drv){S.drv=+e.target.dataset.drv;go('driver')}});
+
+const scen={home:()=>go('home'),drivers:()=>{S.fd='all';S.ft='girls';go('drivers')},driver:()=>{S.drv=2;go('driver')},plan:()=>{S.drv=S.drv||2;S.plan='g';go('plan')},track:()=>{if(!S.sub){S.drv=2;S.sub=2}go('track');runTrip()}};
+$('sc').innerHTML=[['home','الشاشة الرئيسية','لوحة ولي الأمر ورحلة الغد'],['drivers','البحث والفلترة','طالبات أو طلاب، وسائق أو سائقة'],['driver','بطاقة هوية السائق','الهوية والمركبة واللوحة والتقييمات'],['plan','التسعير وتقسيم التكلفة','شهري أو نصف شهري أو مسار مشترك'],['track','رحلة الصباح مباشرة','من باب البيت حتى بوابة المدرسة']].map(([k,t,s],i)=>`<button data-s="${k}"><i>${i+1}</i><div><b>${t}</b><span>${s}</span></div></button>`).join('');
+render();
+}
+</script>
+</body>
+</html>
